@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>74 RCC DIGITAL SYSTEM 2026</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/bookman-old-style');
+
+        #start-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 40, 0.7), rgba(0, 0, 0, 0.5)),
+                url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover; background-position: center;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 10000; color: white; text-align: center;
+        }
+
+        .welcome-card {
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px);
+            padding: 40px; border-radius: 25px; border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5); width: 420px;
+        }
+
+        body { 
+            font-family: 'Bookman Old Style', serif; margin: 0; padding: 10px; 
+            display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+            background: linear-gradient(rgba(255,255,255,0.1), rgba(0,0,0,0.2)), 
+                url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1600&q=80'); 
+            background-size: cover; background-attachment: fixed; background-position: center;
+        }
+
+        .controls { display: none; margin-bottom: 10px; gap: 10px; position: sticky; top: 5px; z-index: 1000; background: rgba(255, 255, 255, 0.2); padding: 8px; border-radius: 12px; backdrop-filter: blur(10px); }
+        .outer-heading { display: none; color: white; background: linear-gradient(45deg, #1b5e20, #2e7d32); padding: 8px 25px; border-radius: 8px; font-size: 13pt; font-weight: bold; text-align: center; margin-bottom: 10px; text-transform: uppercase; width: 210mm; }
+
+        .side-form-menu {
+            position: fixed; right: 20px; top: 100px; display: none;
+            flex-direction: column; gap: 10px; z-index: 2000; width: 250px;
+        }
+
+        textarea.fill-input {
+            white-space: pre-wrap !important;
+            word-wrap: break-word !important;
+            overflow-wrap: break-word !important;
+            resize: none;
+        }
+
+        .btn-row { display: flex; gap: 8px; width: 100%; position: relative; }
+        .btn-row .btn { flex: 1; padding: 12px 5px; font-size: 8.5pt; text-align: center; }
+
+        .red-arrow {
+            color: red; font-size: 25pt; font-weight: bold; text-align: center;
+            margin-top: -5px; animation: blink 0.8s infinite; text-shadow: 0 0 5px white;
+        }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.2; } 100% { opacity: 1; } }
+
+        .document-page { 
+            display: none; background: white; width: 210mm; height: 297mm; 
+            padding: 8mm 18mm; box-sizing: border-box; position: relative; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4); font-size: 10pt; line-height: 1.25; color: #000;
+        }
+
+        .menu-btn { padding: 15px; font-size: 16px; border-radius: 12px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; text-transform: uppercase; width: 100%; margin-bottom: 10px; color: white;}
+        .menu-btn.green { background: linear-gradient(45deg, #00e676, #00c853); }
+        .menu-btn.blue { background: linear-gradient(45deg, #2196F3, #1565C0); }
+        .menu-btn.yellow { background: linear-gradient(45deg, #FFEB3B, #FDD835); color: #000 !important; }
+        
+        .btn { padding: 12px 15px; border: none; cursor: pointer; font-weight: bold; border-radius: 8px; color: white; text-transform: uppercase; font-size: 9pt; }
+        .btn-save { background: linear-gradient(45deg, #FF9800, #F57C00); }
+        .btn-clear { background: linear-gradient(45deg, #f44336, #d32f2f); }
+
+        .fill-input { border: none; border-bottom: 1px solid black; background: transparent; font-family: 'Bookman Old Style', serif; width: 100%; outline: none; font-size: 10pt; }
+        .center-bold { text-align: center; font-weight: bold; text-decoration: underline; text-transform: uppercase; margin: 1px 0; }
+        .photo-box { position: absolute; right: 18mm; top: 32mm; width: 32mm; height: 40mm; border: 1px solid black; text-align: center; display: flex; align-items: center; justify-content: center; font-size: 9pt; }
+        .row { display: flex; align-items: baseline; margin-bottom: 3px; white-space: nowrap; }
+        .fill { border-bottom: 1px solid black; flex-grow: 1; margin: 0 5px; min-height: 12pt; display: flex; }
+        .mandate-table { width: 100%; border-collapse: collapse; margin-top: 5px; }
+        .mandate-table td { border: 1px solid black; padding: 4px 8px; vertical-align: middle; }
+
+        @media print { 
+            .controls, .outer-heading, .side-form-menu, #start-screen { display: none !important; } 
+            body { background: white !important; padding: 0; } 
+            .document-page { display: block !important; box-shadow: none; margin: 0; width: 210mm; height: 297mm; } 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-screen">
+        <div class="welcome-card">
+            <h1 style="margin: 0; font-size: 30pt; color: #00ff88;">74 RCC</h1>
+            <p style="letter-spacing: 5px; font-weight: bold;">PROJECT PUSHPAK</p>
+            <div style="margin-top:30px;">
+                <button onclick="showForm('medical')" class="menu-btn green">🏥 Medical Examination Form</button>
+                <button onclick="showForm('mandate')" class="menu-btn blue">📄 NEFT Mandate (Appendix F)</button>
+                <button onclick="showForm('icard')" class="menu-btn yellow">🪪 CPL I CARD</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="side-form-menu" id="side-menu">
+        <div class="btn-row">
+            <button class="btn" style="background:#00c853" onclick="showForm('medical')">🏥 MEDICAL</button>
+            <div style="display:flex; flex-direction:column; align-items:center; flex:1;">
+                <button class="btn btn-save" onclick="saveAndLink()">💾 SAVE & LINK</button>
+                <div class="red-arrow">⬇</div>
+            </div>
+        </div>
+        <button class="btn" style="background:#2196F3" onclick="showForm('mandate')">📄 MANDATE FORM</button>
+        <button class="btn" style="background:#FFEB3B; color:#000" onclick="showForm('icard')">🪪 CPL I CARD</button>
+        <hr style="width:100%; border:0; border-top:1px solid white;">
+        <button class="btn btn-clear" onclick="clearAllData()">🧹 CLEAR ALL</button>
+    </div>
+
+    <div class="controls">
+        <button class="btn" onclick="goHome()" style="background:#7f8c8d">Dashboard</button>
+        <button class="btn" onclick="exportPDF()" style="background:#2e7d32">Export PDF</button>
+        <button class="btn" onclick="window.print()" style="background:#d32f2f">Print</button>
+    </div>
+
+    <div id="form-title" class="outer-heading">FORM</div>
+
+    <div id="medical-form" class="document-page">
+        <div class="center-bold" style="margin-top: 2px;">MEDICAL EXAMINATION FOR RECRUITMENT AS MRW BRO</div>
+        <div class="center-bold" style="margin-bottom: 8px; text-decoration: none;">PART-I</div>
+        <div class="photo-box">PASTE INDVL.<br>PHOTO</div>
+        <div style="text-align: center; margin-bottom: 10px;">
+            <div style="font-weight: bold; font-size: 10pt; text-decoration: underline;">UNIT : ___________RMPL/ 74 RCC (GREF) DETT-_____________RD SECTOR________________</div>
+            <div style="font-weight: bold; font-size: 8.5pt; margin-top: 2px; text-decoration: underline;">(FORM TO BE FILLED IN CAPITAL LETTERS BY RECRUITING UNIT)</div>
+        </div>
+        <div class="row" style="width: 65%;">1. NAME OF MRW : <div class="fill"><input type="text" id="m_name" class="fill-input"></div></div>
+        <div class="row" style="width: 65%;">2. DATE OF BIRTH / <div class="fill" style="max-width: 120px;"><input type="date" id="m_dob" class="fill-input" onchange="validateAndCalculateAge()"></div> AGE: <div class="fill" style="max-width: 60px;"><input type="text" id="m_age" class="fill-input" readonly></div> YEARS</div>
+        <div class="row" style="width: 65%;">3. FATHER'S / HUSBAND'S NAME : <div class="fill"><input type="text" id="m_father" class="fill-input"></div></div>
+        <div style="display: flex; margin-top: 8px;">
+            <div style="width: 55%;">
+                <strong>4. PERMANENT ADDRESS: -</strong>
+                <div class="row" style="width: 90%;">VILL : <div class="fill"><input type="text" id="m_vill" class="fill-input"></div></div>
+                <div class="row" style="width: 90%;">POST : <div class="fill"><input type="text" id="m_post" class="fill-input"></div></div>
+                <div class="row" style="width: 90%;">DISTT : <div class="fill"><input type="text" id="m_dist" class="fill-input"></div></div>
+                <div class="row" style="width: 90%;">STATE : <div class="fill"><input type="text" id="m_state" class="fill-input"></div></div>
+                <div class="row" style="width: 90%;">PIN : <div class="fill" style="max-width: 100px;"><input type="text" id="m_pin" class="fill-input"></div> PS : <div class="fill"><input type="text" id="m_ps" class="fill-input"></div></div>
+            </div>
+            <div style="width: 45%; padding-top: 15px;"><strong>PRESENT ADDRESS: -</strong><br><br>HQ 74 RCC (GREF)<br>C/o 99 APO<br>PIN:-930074</div>
+        </div>
+        <div class="row" style="margin-top: 5px;">5. BANK ACCOUNT NO. <div class="fill"><input type="text" id="m_acc" class="fill-input"></div> IFSC:- <div class="fill" style="max-width: 150px;"><input type="text" id="m_ifsc" class="fill-input"></div></div>
+        <div class="row">MOBILE NO + 91 <div class="fill" style="max-width: 250px;"><input type="text" id="m_mob" class="fill-input"></div></div>
+
+        <div style="font-weight: bold; margin-top: 3px;">6. NAME OF NOK, AND RELATION WITH AGE:-</div>
+        <div class="row">Name <div class="fill"><input type="text" id="m_nok_name" class="fill-input"></div> Relation:- <div class="fill"><input type="text" id="m_nok_rel" class="fill-input"></div> Age:- <div class="fill" style="max-width: 60px;"><input type="text" id="m_nok_age" class="fill-input"></div></div>
+
+        <div class="row">7. (a) Whether SC/ST/OBC <div class="fill" style="max-width: 80px;"><input type="text" id="m_caste" class="fill-input"></div> (b) Religion 
+            <div class="fill" style="max-width: 150px;">
+                <select id="m_religion" class="fill-input" style="border:none;">
+                    <option value="">--Select--</option>
+                    <option value="CHRISTIAN">CHRISTIAN</option>
+                    <option value="HINDU">HINDU</option>
+                    <option value="MUSLIM">MUSLIM</option>
+                </select>
+            </div> (c) Qual: <div class="fill"><input type="text" id="m_qual" class="fill-input"></div>
+        </div>
+
+        <div class="row">(d) Marital Status 
+            <div class="fill" style="max-width: 150px;">
+                <select id="m_status" class="fill-input" style="border:none;" onchange="handleMaritalStatus()">
+                    <option value="">--Select--</option>
+                    <option value="SINGLE">SINGLE</option>
+                    <option value="UNMARRIED">UNMARRIED</option>
+                    <option value="MARRIED">MARRIED</option>
+                </select>
+            </div> (e) Children: 
+            <div class="fill" id="child_container">
+                <input type="text" id="m_child_text" class="fill-input" value="-" readonly style="border:none">
+            </div>
+        </div>
+
+        <div style="margin-top: 3px; font-weight: bold;">8. Social Security and Welfare/Protection Scheme-</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <div class="row">1) Reg. State Labour Board <div class="fill"><input type="text" id="m_labour" class="fill-input"></div></div>
+            <div class="row">2) Insurance Scheme <div class="fill"><input type="text" id="m_insurance" class="fill-input"></div></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <div class="row">3) Pension Scheme <div class="fill"><input type="text" id="m_pension" class="fill-input"></div></div>
+            <div class="row">4) E-Shram Card <div class="fill"><input type="text" id="m_eshram" class="fill-input"></div></div>
+        </div>
+        <div class="row">5) Aadhar No. <div class="fill" style="max-width: 300px;"><input type="text" id="m_aadhar" class="fill-input"></div></div>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 70px; font-weight: bold; font-size: 8.5pt;">
+            <span>(Sign of indvl/Thumb Impress)</span><span>(Sig of I/C Dett with seal)</span><span>(Sig of OIC Dett with seal)</span>
+        </div>
+        <div class="row" style="margin-top: 15px;">9. Recruit date, MR No. and MR Sl No:- <div class="fill"><input type="text" id="m_recruit" class="fill-input"></div></div>
+        
+        <div class="center-bold" style="margin-top: 8px; border-top: 1.5px solid #000; padding-top: 5px;">PART-II</div>
+        <div class="center-bold" style="margin-bottom: 5px; text-decoration: underline;">(To Be Filled By Medical Authority)</div>
+        <div class="row">1. (a) Height: ………. Cm &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (b) Weight: ……… Kg &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (c) Chest: …………. Cm </div>
+        <div class="row">(d) Eye Test………… &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (e) BP………………</div>
+        <div class="row" style="margin-top: 5px;">2. Identification Marks: (a) ______________________________________________</div>
+        <div class="row"><span style="visibility:hidden;">2. Marks: </span> (b) ______________________________________________</div>
+        <div style="margin-top: 8px; text-align: justify; line-height: 1.3;">3. Certified that Name __________________________ S/O, W/O, D/O ___________________ is medically examined by me and found him/her medically FIT/UNFIT as MRW in BRO His /Her statement is _________________ Yrs and by appearance _______________ Yrs.</div>
+        <div style="font-size: 9.5pt; margin-top: 10px; line-height: 1.3;">4. Medical examination of above name indvl has been carried out covering the following points in accordance with HQ DGBR letter No. 18324/DGBR/ &nbsp;&nbsp; /E2A (T&C) Dated 10 May 2005.<br>(a) She/he has got no gross physical deformity and robust physical health to perform heavy manual works.<br>(b) She/he is able to quickly walk, run and move all four limbs/freely.<br>(c) Clinical exam includes general physical exam and quickly systematic like cardiovascular system, respiratory system abdomen, Locomotor system carried out.<br>(d) Age has been specified as per available document/ own assessment.</div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 45px; font-weight: bold;"><div>Dated: ____________</div><div>(Sign of Med Officer with seal)</div></div>
+    </div>
+
+    <div id="mandate-form" class="document-page">
+        <div style="text-decoration: underline; font-weight: bold; font-size: 11pt;">APPENDIX ‘F’</div>
+        <div style="text-align: center; margin-top: -15px;"><span style="font-weight: bold; text-decoration: underline;">NEFT MANDATE FORM</span> &nbsp;&nbsp;<span style="font-weight: bold; text-decoration: underline;">(Annexure A)</span></div>
+        <div class="row" style="margin-top: 10px; font-weight: bold;">ARMY/CPL NO: <div class="fill" style="max-width: 300px;"><input type="text" id="man_cpl" class="fill-input"></div></div>
+        <table class="mandate-table" style="width: 100%;">
+            <tr><td width="30" align="center">1</td><td colspan="3" style="background:#f2f2f2; font-weight:bold; text-align:center; text-decoration:underline;">Beneficiary Details</td></tr>
+            <tr><td></td><td width="30" align="center">A</td><td width="180">Name of Contact Person</td><td><input type="text" id="man_name" class="fill-input"></td></tr>
+            <tr><td></td><td align="center">B</td><td>Address</td><td><textarea id="man_addr" class="fill-input" style="height: 50px; border: none;"></textarea></td></tr>
+            <tr><td></td><td align="center">C</td><td>Contact No.</td><td><input type="text" id="man_mob" class="fill-input"></td></tr>
+            <tr><td width="30" align="center" style="border-top:2px solid black;">2</td><td colspan="3" style="background:#f2f2f2; font-weight:bold; text-align:center; text-decoration:underline; border-top:2px solid black;">Particulars of Bank Account</td></tr>
+            <tr><td></td><td align="center">A</td><td>Account Title</td><td><input type="text" id="man_title" class="fill-input"></td></tr>
+            <tr><td></td><td align="center">B</td><td>Name of Bank</td>
+                <td><select id="man_bank" class="fill-input" style="border:none; border-bottom:1px solid black; width:100%"><option value="">--Select Bank--</option><option value="STATE BANK OF INDIA (SBI)">STATE BANK OF INDIA (SBI)</option><option value="MIZORAM RURAL BANK (MRB)">MIZORAM RURAL BANK (MRB)</option><option value="HDFC Bank">HDFC Bank</option><option value="Axis Bank">Axis Bank</option></select></td></tr>
+            <tr><td></td><td align="center">C</td><td>Name of the Branch</td><td><input type="text" id="man_branch" class="fill-input"></td></tr>
+            <tr><td></td><td></td><td style="padding-left: 20px;">Address</td><td><input type="text" id="man_baddr" class="fill-input"></td></tr>
+            <tr><td></td><td></td><td style="padding-left: 20px;">Telephone No.</td><td><input type="text" id="man_btel" class="fill-input"></td></tr>
+            <tr><td></td><td align="center">D</td><td>11 digit IFSC Code</td><td><input type="text" id="man_ifsc" class="fill-input" style="font-weight: bold;"></td></tr>
+            <tr><td></td><td align="center">E</td><td>9 digit MICR Code number</td><td><input type="text" id="man_micr" class="fill-input"></td></tr>
+            <tr><td></td><td align="center">F</td><td>Type of the Account</td><td><input type="text" id="man_type" class="fill-input" value="SAVING ACCOUNT"></td></tr>
+            <tr><td></td><td align="center">G</td><td>Account Number</td><td><input type="text" id="man_acc" class="fill-input" style="font-weight: bold; font-size: 11pt;"></td></tr>
+        </table>
+        <p style="font-size: 9.5pt; margin-top: 15px;">(Please attach a blank cancelled cheque or photocopy of a cheque)</p>
+        <p style="text-align: justify; font-size: 10pt; line-height: 1.4; margin-top: 10px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I hereby declare that the particulars given above are correct and complete. If the transaction is delayed or not effected at all for reasons of incomplete or incorrect information, I would not hold the user institution responsible. I have read the option invitation letter and agree to discharge the responsibility expected of me as a participant under the scheme.</p>
+        
+        <div style="display: flex; flex-direction: column; align-items: flex-end; margin-top: 40px; font-weight: bold;"><span>(......................................................)</span><span style="margin-right: 25px;">Signature of Account Holder</span></div>
+        <div style="font-weight: bold; margin-top: -20px;">Date________________</div>
+
+        <div style="margin-top: 30px; font-weight: bold;">
+            <p>Certified that the particulars furnished above are correct as per our records.</p>
+            <div style="display: flex; flex-direction: column; align-items: flex-end; margin-top: 60px;">
+                <span>Signature of the authorised Bank</span>
+                <span>Manager with Rubber Stamp</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="icard-form" class="document-page"><div class="center-bold" style="margin-top: 10px;">CPL IDENTITY CARD SYSTEM</div><div style="border: 2px solid #000; width: 100%; height: 500px; margin-top: 20px; display: flex; align-items: center; justify-content: center;">[I-Card coding yahan aayegi]</div></div>
+
+    <script>
+    let currentFormId = '';
+
+    // --- SAVE & LOAD LOGIC ---
+    function saveToLocalStorage() {
+        const formData = {};
+        document.querySelectorAll('input, textarea, select').forEach(field => {
+            if (field.id) { formData[field.id] = field.value; }
+        });
+        localStorage.setItem('rcc_system_data_2026', JSON.stringify(formData));
+    }
+
+    function loadFromLocalStorage() {
+        const saved = localStorage.getItem('rcc_system_data_2026');
+        if (saved) {
+            const data = JSON.parse(saved);
+            for (const id in data) {
+                const field = document.getElementById(id);
+                if (field) { 
+                    field.value = data[id];
+                    if(id === 'm_status') handleMaritalStatus(); 
+                }
+            }
+        }
+    }
+
+    window.onload = loadFromLocalStorage;
+    document.addEventListener('input', saveToLocalStorage);
+
+    function showForm(type) {
+        document.getElementById("start-screen").style.display = "none";
+        document.querySelector(".controls").style.display = "flex";
+        document.querySelector(".outer-heading").style.display = "block";
+        document.getElementById("side-menu").style.display = "flex";
+        document.getElementById("medical-form").style.display = "none";
+        document.getElementById("mandate-form").style.display = "none";
+        document.getElementById("icard-form").style.display = "none";
+        if(type === 'medical') { document.getElementById("medical-form").style.display = "block"; document.getElementById("form-title").innerText = "Medical Examination Form"; currentFormId = "medical-form"; }
+        else if(type === 'mandate') { document.getElementById("mandate-form").style.display = "block"; document.getElementById("form-title").innerText = "NEFT Mandate Form"; currentFormId = "mandate-form"; }
+        else if(type === 'icard') { document.getElementById("icard-form").style.display = "block"; document.getElementById("form-title").innerText = "CPL I CARD"; currentFormId = "icard-form"; }
+    }
+
+    function validateAndCalculateAge() {
+        const dobInput = document.getElementById('m_dob').value;
+        if(!dobInput) return;
+        const dob = new Date(dobInput);
+        const today = new Date("2026-04-21"); 
+        let age = today.getFullYear() - dob.getFullYear();
+        const m = today.getMonth() - dob.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) { age--; }
+
+        if (dob.getFullYear() > 1000) { 
+            if (age < 18 || age > 51) {
+                alert("❌ YOUR AGE IS NOT ELIGIBLE (18-51)");
+                document.getElementById('m_dob').value = "";
+                document.getElementById('m_age').value = "";
+                return;
+            }
+            document.getElementById('m_age').value = age;
+            saveToLocalStorage();
+        }
+    }
+
+    function handleMaritalStatus() {
+        const status = document.getElementById('m_status').value;
+        const container = document.getElementById('child_container');
+        if(status === "MARRIED") {
+            container.innerHTML = `<select id="m_child_select" class="fill-input" style="border:none" onchange="saveToLocalStorage()"><option value="-">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>`;
+            const saved = localStorage.getItem('rcc_system_data_2026');
+            if(saved) {
+                const data = JSON.parse(saved);
+                if(data['m_child_select']) document.getElementById('m_child_select').value = data['m_child_select'];
+            }
+        } else {
+            container.innerHTML = `<input type="text" id="m_child_text" class="fill-input" value="-" readonly style="border:none">`;
+        }
+    }
+
+    function saveAndLink() {
+        const name = document.getElementById('m_name').value;
+        const addr = "VILL: " + document.getElementById('m_vill').value + ", POST: " + document.getElementById('m_post').value + ", DISTT: " + document.getElementById('m_dist').value + ", STATE: " + document.getElementById('m_state').value + ", PIN: " + document.getElementById('m_pin').value + ", PS: " + document.getElementById('m_ps').value;
+        document.getElementById('man_name').value = name;
+        document.getElementById('man_title').value = name;
+        document.getElementById('man_mob').value = document.getElementById('m_mob').value;
+        document.getElementById('man_acc').value = document.getElementById('m_acc').value;
+        const ifsc = document.getElementById('m_ifsc').value;
+        document.getElementById('man_ifsc').value = ifsc;
+        document.getElementById('man_addr').value = addr;
+        if(ifsc.toUpperCase() === "SBIN0RRMIGB") document.getElementById('man_bank').value = "MIZORAM RURAL BANK (MRB)";
+        saveToLocalStorage();
+        alert("✅ Data Linked & Saved!");
+    }
+
+    function clearAllData() { 
+        if(confirm("Pura data delete karna hai? memory se bhi hat jayega.")) { 
+            document.querySelectorAll('input, textarea, select').forEach(i => i.value = ""); 
+            document.getElementById('man_type').value = "SAVING ACCOUNT";
+            localStorage.removeItem('rcc_system_data_2026');
+            alert("Data Cleared!");
+        } 
+    }
+
+    function goHome() { document.getElementById("start-screen").style.display = "flex"; document.querySelector(".controls").style.display = "none"; document.querySelector(".outer-heading").style.display = "none"; document.getElementById("side-menu").style.display = "none"; }
+    
+    function exportPDF() {
+        const element = document.getElementById(currentFormId);
+        const clone = element.cloneNode(true);
+
+        clone.querySelectorAll("textarea").forEach(textarea => {
+            const div = document.createElement("div");
+            div.style.whiteSpace = "pre-wrap"; div.style.wordWrap = "break-word"; div.style.fontFamily = "'Bookman Old Style', serif";
+            div.style.fontSize = "10pt"; div.style.borderBottom = "1px solid black"; div.style.minHeight = "40px";
+            div.innerText = textarea.value;
+            textarea.parentNode.replaceChild(div, textarea);
+        });
+
+        const originalSelects = element.querySelectorAll("select");
+        clone.querySelectorAll("select").forEach((select, index) => {
+            const div = document.createElement("div");
+            div.style.fontFamily = "'Bookman Old Style', serif"; div.style.fontSize = "10pt";
+            div.style.borderBottom = "1px solid black"; div.style.width = "100%"; div.style.minHeight = "12pt";
+            div.innerText = originalSelects[index].value;
+            select.parentNode.replaceChild(div, select);
+        });
+
+        html2pdf().set({
+            margin: 0, filename: currentFormId + '.pdf',
+            html2canvas: { scale: 2.5, useCORS: true },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).from(clone).save();
+    }
+    </script>
+</body>
+</html>
